@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+      - name: Run tests
+        run: go test -v ./...
+      - name: Build WASI module
+        env:
+          GOOS: wasip1
+          GOARCH: wasm
+        run: go build -buildmode=c-shared -o spotify-like.wasm .

@@ -1,0 +1,33 @@
+{
+  "abi": 1,
+  "id": "spotify-like",
+  "name": "Spotify Like",
+  "version": "0.1.0",
+  "description": "Press n to add the currently playing track (including live radio streams) to your Spotify Liked Songs",
+  "events": [
+    "playback.state",
+    "track.change"
+  ],
+  "commands": [
+    "like"
+  ],
+  "permissions": [
+    "keymap",
+    "http",
+    "credentials"
+  ],
+  "keys": {
+    "n": "Add current track to Spotify Liked Songs"
+  },
+  "fields": [
+    {
+      "key": "client_id",
+      "label": "Spotify Client ID"
+    },
+    {
+      "key": "refresh_token",
+      "label": "Spotify Refresh Token",
+      "secret": true
+    }
+  ]
+}
